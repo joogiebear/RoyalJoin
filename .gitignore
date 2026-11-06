@@ -28,3 +28,23 @@ __pycache__/
 # Player harness downloads and runtime
 qa/player-harness/.tools/
 qa/player-harness/.runtime/
+
+# Secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+# AI / agent tooling (kept local, not committed)
+/CLAUDE.md
+/CLAUDE.local.md
+/AGENTS.md
+/GEMINI.md
+/.claude/
+/.superpowers/
+/.cursor/
+/.cursorrules
+/.windsurfrules
+/.codex/
+/.aider*
