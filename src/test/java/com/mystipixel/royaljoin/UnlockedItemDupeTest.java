@@ -288,4 +288,15 @@ class UnlockedItemDupeTest {
         when(event.getClickedBlock()).thenReturn(mock(Block.class));
         return event;
     }
+
+    @Test
+    void blocksThatKeepTheHeldItemAreRecognisedButDoorsAndChestsAreNot() {
+        assertTrue(JoinListener.takesHeldItem(org.bukkit.Material.DECORATED_POT));
+        assertTrue(JoinListener.takesHeldItem(org.bukkit.Material.LECTERN));
+        assertTrue(JoinListener.takesHeldItem(org.bukkit.Material.CHISELED_BOOKSHELF));
+        assertTrue(JoinListener.takesHeldItem(org.bukkit.Material.FLOWER_POT));
+        assertFalse(JoinListener.takesHeldItem(org.bukkit.Material.CHEST));
+        assertFalse(JoinListener.takesHeldItem(org.bukkit.Material.OAK_DOOR));
+        assertFalse(JoinListener.takesHeldItem(org.bukkit.Material.STONE));
+    }
 }
