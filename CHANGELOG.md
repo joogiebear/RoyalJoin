@@ -1,3 +1,9 @@
+## 2026.50.0 - 2026-12-10
+
+### Fixes
+- keep join items out of blocks that take the held item (#14) (`68f7c29`)
+- read the join item id without copying the item meta (#12) (`bbe92e0`)
+
 ## 2026.41.1 - 2026-10-11
 
 ### Fixes
