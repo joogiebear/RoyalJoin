@@ -268,6 +268,11 @@ public final class JoinListener implements Listener {
             } else {
                 // a placed, eaten or thrown copy is replaced at the next apply
                 event.setUseItemInHand(Event.Result.DENY);
+                // but a block that takes the held item (a pot, shelf, lectern...) would keep a copy in
+                // the world, so don't let the click use those; doors and chests still open
+                if (event.getClickedBlock() != null && takesHeldItem(event.getClickedBlock().getType())) {
+                    event.setUseInteractedBlock(Event.Result.DENY);
+                }
             }
             return;
         }
@@ -312,5 +317,18 @@ public final class JoinListener implements Listener {
             plugin.getLogger().info("[debug] ran '/" + command + "' for " + player.getName()
                     + " -> " + (handled ? "handled" : "NOT handled (unknown command or no permission)"));
         }
+    }
+
+    // blocks a right-click puts the held item into; by name, so names a server version lacks are skipped
+    private static final java.util.Set<String> ITEM_HOLDERS = java.util.Set.of("DECORATED_POT", "LECTERN",
+            "CHISELED_BOOKSHELF", "JUKEBOX", "COMPOSTER", "FLOWER_POT", "CAMPFIRE", "SOUL_CAMPFIRE");
+
+    static boolean takesHeldItem(org.bukkit.Material type) {
+        if (type == null) {
+            return false;
+        }
+        String name = type.name();
+        // shelves (1.21.9+) come in every wood type
+        return ITEM_HOLDERS.contains(name) || name.endsWith("_SHELF") || name.startsWith("POTTED_");
     }
 }
